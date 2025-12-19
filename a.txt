@@ -1,9 +1,0 @@
-temprature - GND 3v3 D14
-measure - D5 D18 Vin GND
-buzzer - GND D25
-
-chmod +x deploy.sh
-./deploy.sh
-
-ipconfig getifaddr en0
-need to change loc for every esp

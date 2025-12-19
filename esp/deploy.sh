@@ -15,8 +15,12 @@ FILES_TO_UPLOAD=(
 	"constants.py"
 	"get_id_and_location.py"
 	"wifi.py"
-    "boot.py"
-    "main.py"
+	
+	#TODO: in the final app should be added main.py and boot.py
+	#now for testing using app.py
+	"app.py"
+    # "boot.py"
+    # "main.py"
 )
 
 # Stop script on critical errors (e.g., if pip fails)

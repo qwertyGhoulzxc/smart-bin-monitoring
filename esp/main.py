@@ -1,4 +1,3 @@
-# TODO: app logic with sql queries
 from time import sleep, ticks_diff, ticks_ms
 
 from api.send_data import send_data
