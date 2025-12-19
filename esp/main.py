@@ -11,9 +11,6 @@ from constants import (
 from sensors.buzzerSensor import buzzer_off, buzzer_on
 from sensors.hcsr04Sensor import measure_distance
 from sensors.temperatureSensor import measure_temperature
-from wifi import connect_to_wifi
-
-connect_to_wifi()
 
 last_ultrasonic = ticks_ms()
 last_dht = ticks_ms()

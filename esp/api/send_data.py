@@ -1,5 +1,4 @@
 from math import ceil
-from typing import Optional
 
 import ujson
 import urequests
@@ -12,7 +11,7 @@ SERVER_URL = env.get("SERVER_URL")
 data = get_id_and_location()
 
 
-def percentage_of_trash(distance: Optional[float]) -> Optional[int]:
+def percentage_of_trash(distance):
     """
     Calculate percentage of trash in the bin
 
@@ -21,14 +20,16 @@ def percentage_of_trash(distance: Optional[float]) -> Optional[int]:
     Returns (int | None): int in rage [0, 100]
     """
     fill_percentage = (
-        ceil((TRASH_DEEP - distance) / TRASH_DEEP) if distance is not None else None
+        ceil(((TRASH_DEEP - distance) / TRASH_DEEP) * 100)
+        if distance is not None
+        else None
     )
     if fill_percentage > 100 or fill_percentage < 0:
         fill_percentage = None
     return fill_percentage
 
 
-def send_data(distance: Optional[float], temperature: Optional[int]) -> None:
+def send_data(distance, temperature) -> None:
     """
     Sending sensor condition to the server
 

@@ -2,45 +2,8 @@ temprature - GND 3v3 D14
 measure - D5 D18 Vin GND
 buzzer - GND D25
 
-
-esptool --chip esp32 --port /dev/tty.usbserial-0001 write-flash -z 0x1000 ~/Downloads/esp_1.27.bin
-##
-ampy --port /dev/tty.usbserial-0001 mkdir /lib
-ampy --port /dev/tty.usbserial-0001 put lib/hcsr04.py /lib/hcsr04.py
-# try 
-ampy --port /dev/tty.usbserial-0001 ls /lib
-# should output: hcsr04.py
-
-ampy --port /dev/tty.usbserial-0001 mkdir /sensors
-ampy --port /dev/tty.usbserial-0001 put constants.py /constants.py
-ampy --port /dev/tty.usbserial-0001 put app.py /app.py
-
-ampy --port /dev/tty.usbserial-0001 put sensors/hcsr04Sensor.py /sensors/hcsr04Sensor.py
-ampy --port /dev/tty.usbserial-0001 put sensors/temperatureSensor.py /sensors/temperatureSensor.py
-ampy --port /dev/tty.usbserial-0001 put sensors/buzzerSensor.py /sensors/buzzerSensor.py
-
-ampy --port /dev/tty.usbserial-0001 mkdir /api
-ampy --port /dev/tty.usbserial-0001 put api/send_data.py /api/send_data.py
-
-ampy --port /dev/tty.usbserial-0001 put .env /.env
-ampy --port /dev/tty.usbserial-0001 put config.py /config.py
-# try 
-ampy --port /dev/tty.usbserial-0001 ls /
-ampy --port /dev/tty.usbserial-0001 ls /sensors
-# should output: files u've added
-
-## to work automatic
-ampy --port {port} put boot.py
-#TODO: deploy.should
-
-#run script
-ampy --port /dev/tty.usbserial-0001 repl
-
-
-
-ampy --port /dev/tty.usbserial-0001 put get_id_and_location.py /get_id_and_location.py
-
-
+chmod +x deploy.sh
+./deploy.sh
 
 ipconfig getifaddr en0
 need to change loc for every esp

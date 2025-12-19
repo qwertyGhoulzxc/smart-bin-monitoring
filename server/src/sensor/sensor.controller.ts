@@ -8,6 +8,8 @@ export class SensorController {
 
   @Post('update-sensor-data')
   public async updateData(@Body() dto: SensorDto) {
+    console.log('req');
+
     await this.sensorService.save_sensor_condition(dto);
   }
 
