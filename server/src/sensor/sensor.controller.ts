@@ -1,19 +1,18 @@
-import { Body, Controller, Post } from '@nestjs/common';
+import { Body, Controller, Get, Post } from '@nestjs/common';
+import { SensorDto } from './dto';
+import { SensorService } from './sensor.service';
 
 @Controller('sensor')
 export class SensorController {
+  constructor(private readonly sensorService: SensorService) {}
+
   @Post('update-sensor-data')
-  // eslint-disable-next-line @typescript-eslint/require-await
-  public async updateData(@Body() dto: any) {
-    console.log(JSON.stringify(dto, null, 2));
-    //  body	{
-    //   "id": "ESP32_58bf258231fc",
-    //   "temperature": 26,
-    //   "distance": 250,
-    //   "location": {
-    //     "lat": 53.123456,
-    //     "lon": 18.987654
-    //   }
-    // }
+  public async updateData(@Body() dto: SensorDto) {
+    await this.sensorService.save_sensor_condition(dto);
+  }
+
+  @Get('list-sensors')
+  public async listUserSensors() {
+    return this.sensorService.listSensors();
   }
 }

@@ -1,7 +1,7 @@
-TRASH_DEEP = 50 # value in cm
-FIRE_TEMPERATURE = 35 # value in celsius
+TRASH_DEEP = 50  # value in cm
+FIRE_TEMPERATURE = 30  # value in celsius
 
 # intervals to measure in mc
-ULTRASONIC_INTERVAL = 60_000 
+ULTRASONIC_INTERVAL = 60_000
 ULTRASONIC_INTERVALS_BETWEEN_MEANDERINGS = 5_000
 DHT_INTERVAL = 15_000

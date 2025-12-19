@@ -1,7 +1,13 @@
-import network
 from time import sleep
+
+import network
 from config import load_env
+
+
 def connect_to_wifi():
+    """
+    Connect to yours wi-fi
+    """
     env = load_env()
     SSID = env.get("WIFI_SSID")
     PASSWORD = env.get("WIFI_PASSWORD")

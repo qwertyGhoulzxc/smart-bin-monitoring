@@ -8,5 +8,18 @@ datasource db {
 }
 
 model Sensor {
-  id Int @id
+  id             String    @id
+  temperature    Int?
+  fillPercentage Int?
+  location       Location?
+  createdAt      DateTime  @default(now()) @map("created_at")
+  updatedAt      DateTime  @updatedAt @map("updated_at")
+}
+
+model Location {
+  id       Int    @id @default(autoincrement())
+  sensorId String @unique @map("sensor_id")
+  sensor   Sensor @relation(fields: [sensorId], references: [id], onDelete: Cascade)
+  lat      Float
+  lon      Float
 }
